@@ -73,6 +73,12 @@ ejercicios-php/
 │
 ├── 📁 relacion1/
 │
+├── 📁 relacion2/
+│
+├── 📁 relacion3/
+│
+├── 📄 index.html
+│
 └── 📄 README.md
 ```
 
