@@ -34,37 +34,16 @@
             $texto = trim($_POST["texto"]);
 
             // Invertir todos los caracteres
-            $caracteres = preg_split('//u', $texto, -1, PREG_SPLIT_NO_EMPTY);
+            $reves = strrev($texto);
+            $esPalindromo = strcasecmp(strtolower($texto), strtolower($reves)) === 0 ? "Si" : "No";
 
-            $textoInvertido = implode("", array_reverse($caracteres));
+            $palabras = explode(" ", $texto);
 
-            // Comprobar si es palíndromo
-            $textoNormalizado = mb_strtolower($texto);
+            $palabrasReves = implode(" ", array_reverse($palabras));
 
-            $textoNormalizado = preg_replace(
-                '/[^\p{L}\p{N}]/u',
-                '',
-                $textoNormalizado
-            );
-
-            $invertidoNormalizado = implode(
-                "",
-                array_reverse(
-                    preg_split('//u', $textoNormalizado, -1, PREG_SPLIT_NO_EMPTY)
-                )
-            );
-
-            $esPalindromo = ($textoNormalizado == $invertidoNormalizado);
-
-            // Invertir el orden de las palabras
-            $palabras = preg_split('/\s+/', $texto);
-
-            $palabrasInvertidas = array_reverse($palabras);
-
-            $resultadoPalabras = implode(" ", $palabrasInvertidas);
 
             // Convertir a mayúsculas y minúsculas
-            $mayusculas = mb_strtoupper($texto);
+            $mayusculas = mb_strtoupper($texto); // mb_ tildes, ñ, caracteres especiales
 
             $minusculas = mb_strtolower($texto);
 
@@ -74,7 +53,7 @@
             $numeroPalabras = count($palabras);
 
             // Aplicar funciones hash
-            $resultadoCrypt = crypt($texto, '$2y$10$abcdefghijklmnopqrstuu');
+            $resultadoCrypt = crypt($texto, "salt");
 
             $resultadoMd5 = md5($texto);
 
@@ -84,7 +63,7 @@
 
             <div class="alert alert-primary">
                 <h5>Texto del revés</h5>
-                <?php echo htmlspecialchars($textoInvertido); ?>
+                <?php echo htmlspecialchars($reves); ?>
 
                 <br>
 
@@ -101,7 +80,7 @@
 
             <div class="alert alert-secondary">
                 <h5>Palabras en orden inverso</h5>
-                <?php echo htmlspecialchars($resultadoPalabras); ?>
+                <?php echo htmlspecialchars($palabrasReves); ?>
             </div>
 
             <div class="alert alert-success">

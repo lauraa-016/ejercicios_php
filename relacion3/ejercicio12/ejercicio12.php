@@ -50,14 +50,12 @@
     echo "<h2>Array de strings</h2>";
 
     echo "Antes de ordenar:<br>";
-
-    print_r($datos);
+    echo "<p>" . implode(", ", $datos) . "</p>";
 
     ordenarBurbuja($datos);
 
     echo "<br><br>Después de ordenar:<br>";
-
-    print_r($datos);
+    echo "<p>" . implode(", ", $datos) . "</p>"; // formateamos el array como una cadena separada por comas
 
 
     // Probamos también con números
@@ -66,14 +64,12 @@
     echo "<h2>Array de números</h2>";
 
     echo "Antes de ordenar:<br>";
-
-    print_r($numeros);
+    echo "<p>" . implode(", ", $numeros) . "</p>";
 
     ordenarBurbuja($numeros);
 
     echo "<br><br>Después de ordenar:<br>";
-
-    print_r($numeros);
+    echo "<p>" . implode(", ", $numeros) . "</p>";
 
     ?>
 
